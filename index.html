@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kỷ Yếu Studio — Tạo Thiệp Tốt Nghiệp</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2canvas for 2x crisp PNG export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- 16 Vietnamese-Ready Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600;700&family=Charm:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@500;600;700&family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prata&family=Quicksand:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --tpl-bg: #FAF9F7;
+      --tpl-bg2: #F1EFEA;
+      --tpl-card: #FFFFFF;
+      --tpl-primary: #18181B;
+      --tpl-accent: #71717A;
+      --tpl-text: #18181B;
+      --tpl-border: #D4D4D8;
+
+      --font-headline: 'Playfair Display', serif;
+      --font-name: 'Great Vibes', cursive;
+      --font-sub: 'Montserrat', sans-serif;
+      --font-body: 'Be Vietnam Pro', sans-serif;
+
+      --sz-headline: 32px;
+      --sz-name: 40px;
+      --sz-sub: 11px;
+      --sz-body: 13px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #F3F1EC;
+      color: #1C1917;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .studio-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .studio-scroll::-webkit-scrollbar-track { background: transparent; }
+    .studio-scroll::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 999px; }
+
+    .invite-viewport {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+    }
+    .invite-viewport::-webkit-scrollbar { display: none; }
+
+    .invite-page {
+      scroll-snap-align: start;
+      min-height: 100%;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Typography Roles */
+    .t-headline {
+      font-family: var(--font-headline);
+      font-size: var(--sz-headline);
+      color: var(--tpl-text);
+      line-height: 1.18;
+    }
+    .t-name {
+      font-family: var(--font-name);
+      font-size: var(--sz-name);
+      color: var(--tpl-primary);
+      line-height: 1.22;
+    }
+    .t-sub {
+      font-family: var(--font-sub);
+      font-size: var(--sz-sub);
+      color: var(--tpl-accent);
+      letter-spacing: 0.16em;
+      line-height: 1.45;
+    }
+    .t-body {
+      font-family: var(--font-body);
+      font-size: var(--sz-body);
+      color: var(--tpl-text);
+      line-height: 1.6;
+    }
+
+    /* Phone Shell */
+    .phone-frame {
+      box-shadow: 0 24px 60px -16px rgba(0,0,0,0.28), 0 0 0 7px #18181B, 0 0 0 9px #3F3F46;
+    }
+
+    /* Frame / Decor Styles */
+    .frame-minimal { border: 1px solid var(--tpl-border); border-radius: 20px; }
+    .frame-arch { border: 1.5px solid var(--tpl-border); border-radius: 999px 999px 24px 24px; }
+    .frame-stamp {
+      border: 2px dashed var(--tpl-border);
+      border-radius: 16px;
+      box-shadow: 0 0 0 5px var(--tpl-card), 0 0 0 6px var(--tpl-border);
+    }
+    .frame-lace {
+      border: 2px dotted var(--tpl-accent);
+      border-radius: 26px;
+      box-shadow: inset 0 0 0 5px var(--tpl-card), inset 0 0 0 6px var(--tpl-border);
+    }
+    .frame-double {
+      border: 1px solid var(--tpl-border);
+      border-radius: 8px;
+      box-shadow: inset 0 0 0 5px var(--tpl-card), inset 0 0 0 6px var(--tpl-border);
+    }
+    .frame-film {
+      border: 2px solid var(--tpl-border);
+      border-top: 10px dashed var(--tpl-accent);
+      border-bottom: 10px dashed var(--tpl-accent);
+      border-radius: 10px;
+    }
+
+    /* Opening Cover Animations */
+    .cover-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .cover-curtain .panel-l, .cover-curtain .panel-r {
+      position: absolute; top: 0; width: 50%; height: 100%;
+      background: repeating-linear-gradient(90deg, var(--tpl-primary) 0, rgba(0,0,0,0.16) 16px, var(--tpl-primary) 32px);
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .cover-curtain .panel-l { left: 0; }
+    .cover-curtain .panel-r { right: 0; }
+    .opened .cover-curtain .panel-l { transform: translateX(-100%); }
+    .opened .cover-curtain .panel-r { transform: translateX(100%); }
+    .opened .cover-curtain .cover-card { opacity: 0; transform: translate(-50%, -50%) scale(0.88); pointer-events: none; }
+    .opened .cover-curtain { pointer-events: none; }
+
+    .cover-envelope { background: var(--tpl-bg2); }
+    .cover-envelope .flap {
+      position: absolute; top: 0; left: 0; right: 0; height: 50%;
+      background: var(--tpl-primary);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.85s ease;
+    }
+    .opened .cover-envelope .flap { transform: rotateX(180deg); }
+    .opened .cover-envelope { opacity: 0; pointer-events: none; transition-delay: 0.3s; }
+
+    .cover-fade { background: var(--tpl-bg); }
+    .opened .cover-fade { opacity: 0; transform: scale(1.04); pointer-events: none; }
+
+    /* Subtle Animated Overlays */
+    @keyframes petalFall {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      100% { transform: translateY(720px) translateX(40px) rotate(280deg); opacity: 0; }
+    }
+    @keyframes goldTwinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.6); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+    @keyframes butterflyGlide {
+      0% { transform: translate(0, 0) rotate(-5deg); }
+      50% { transform: translate(36px, -20px) rotate(8deg); }
+      100% { transform: translate(0, 0) rotate(-5deg); }
+    }
+    @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .fx-petal { animation: petalFall linear infinite; }
+    .fx-sparkle { animation: goldTwinkle ease-in-out infinite; }
+    .fx-butterfly { animation: butterflyGlide 9s ease-in-out infinite; }
+    .disc-spin { animation: spinDisc 5s linear infinite; }
+
+    #toast { transition: transform 0.25s ease, opacity 0.25s ease; }
+
+    /* Mobile bottom tab padding so content isn't hidden */
+    @media (max-width: 1023px) {
+      .mobile-safe-pb { padding-bottom: 78px; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 px-3 sm:px-5 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-stone-900 text-white flex items-center justify-center font-serif text-sm shadow-sm">KY</div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-stone-900 leading-tight">Kỷ Yếu Studio</h1>
+          <div id="saveStatus" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] text-emerald-700 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Đã tự động lưu ✓
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btnResetAll" type="button" class="px-2.5 py-2 rounded-full border border-stone-300 bg-white text-stone-700 text-[11px] font-medium hover:bg-stone-100 active:scale-95 transition">
+          ↺ Đặt lại
+        </button>
+        <button id="btnOpenSaveModal" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-stone-900 text-white text-[11px] font-semibold shadow-sm hover:bg-stone-800 active:scale-95 transition">
+          <span>📲</span><span>Lưu về Ảnh (iPhone)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 flex flex-col lg:flex-row gap-5 items-start justify-center mobile-safe-pb">
+
+    <!-- DESKTOP SIDE PANEL / MOBILE DRAWER -->
+    <aside id="studioPanel" class="w-full lg:w-[440px] bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden flex flex-col max-h-[78vh] order-2 lg:order-1">
+      <!-- Desktop Tabs (Hidden on mobile, replaced by bottom tab bar) -->
+      <div class="hidden lg:grid grid-cols-5 border-b border-stone-200 bg-stone-50 text-[11px] font-semibold">
+        <button data-tab="style" class="studio-tab py-3 border-b-2 border-stone-900 text-stone-900 bg-white">Mẫu & Màu</button>
+        <button data-tab="font" class="studio-tab py-3 border-b-2 border-transparent text-stone-500">Chữ & Font</button>
+        <button data-tab="decor" class="studio-tab py-3 border-b-2 border-transparent text-stone-500">Decor</button>
+        <button data-tab="music" class="studio-tab py-3 border-b-2 border-transparent text-stone-500">Nhạc</button>
+        <button data-tab="share" class="studio-tab py-3 border-b-2 border-transparent text-stone-500">Gửi Link</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto studio-scroll flex-1 space-y-4">
+
+        <!-- TAB 1: MẪU & MÀU -->
+        <div id="tab-style" class="tab-pane space-y-4">
+          <div>
+            <p class="text-xs font-bold text-stone-900 mb-2">10 Mẫu thiết kế chọn lọc</p>
+            <div id="templateGrid" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100">
+            <p class="text-xs font-bold text-stone-900 mb-2">Tự chỉnh bảng màu</p>
+            <div class="grid grid-cols-4 gap-2 text-[10px] text-stone-600 text-center">
+              <label class="space-y-1">
+                <input id="colBg" type="color" class="w-full h-9 rounded-lg cursor-pointer border border-stone-200">
+                <span class="block">Nền</span>
+              </label>
+              <label class="space-y-1">
+                <input id="colPrimary" type="color" class="w-full h-9 rounded-lg cursor-pointer border border-stone-200">
+                <span class="block">Chủ đạo</span>
+              </label>
+              <label class="space-y-1">
+                <input id="colAccent" type="color" class="w-full h-9 rounded-lg cursor-pointer border border-stone-200">
+                <span class="block">Nhấn</span>
+              </label>
+              <label class="space-y-1">
+                <input id="colBorder" type="color" class="w-full h-9 rounded-lg cursor-pointer border border-stone-200">
+                <span class="block">Viền</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100">
+            <p class="text-xs font-bold text-stone-900 mb-2">Kiểu mở bìa thiệp</p>
+            <div class="grid grid-cols-3 gap-2 text-[11px]">
+              <button data-cover="fade" type="button" class="cover-btn py-2.5 rounded-xl border border-stone-900 bg-stone-900 text-white font-medium">Fade Editorial</button>
+              <button data-cover="curtain" type="button" class="cover-btn py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 font-medium">Kéo rèm</button>
+              <button data-cover="envelope" type="button" class="cover-btn py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 font-medium">Mở phong bì</button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100 space-y-2">
+            <p class="text-xs font-bold text-stone-900">Ảnh chân dung (Tuỳ chọn — 1 ảnh)</p>
+            <label class="flex items-center justify-between p-3 rounded-2xl border border-dashed border-stone-400 bg-stone-50 text-xs cursor-pointer hover:bg-stone-100">
+              <span>Chọn 1 ảnh chân dung từ máy</span>
+              <span class="px-3 py-1 rounded-full bg-stone-900 text-white text-[10px] font-semibold">Tải ảnh</span>
+              <input id="inpPortrait" type="file" accept="image/*" class="hidden">
+            </label>
+            <button id="btnRemovePortrait" type="button" class="w-full py-2 rounded-xl border border-stone-200 text-xs text-stone-600 hover:bg-stone-50">Bỏ ảnh chân dung (bố cục không ảnh)</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: CHỮ & FONT -->
+        <div id="tab-font" class="tab-pane hidden space-y-4">
+          <div class="space-y-2.5">
+            <p class="text-xs font-bold text-stone-900">Chỉnh nội dung thiệp</p>
+            <input data-field="greeting" placeholder="Lời chào mở đầu" class="field-inp w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+            <input data-field="headline" placeholder="Tiêu đề chính" class="field-inp w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+            <input data-field="name" placeholder="Tên người tốt nghiệp" class="field-inp w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-semibold">
+            <input data-field="school" placeholder="Trường / Niên khoá" class="field-inp w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <input data-field="date" placeholder="Ngày lễ" class="field-inp w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+              <input data-field="time" placeholder="Giờ tổ chức" class="field-inp w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+            </div>
+            <input data-field="location" placeholder="Địa điểm" class="field-inp w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+            <input data-field="phone" placeholder="Số điện thoại liên hệ" class="field-inp w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs">
+            <textarea data-field="inviteText" rows="2" placeholder="Lời mời" class="field-inp w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs"></textarea>
+            <textarea data-field="message" rows="2" placeholder="Lời cảm ơn / nhắn gửi" class="field-inp w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs"></textarea>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100 space-y-2.5">
+            <p class="text-xs font-bold text-stone-900">16 Font chữ Việt hóa (chọn riêng từng phần)</p>
+            <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5">
+              <div class="flex justify-between text-[11px] font-semibold"><span>Tiêu đề chính</span><span id="valSzH">32px</span></div>
+              <select id="fontHeadline" class="w-full px-2.5 py-2 rounded-xl border border-stone-200 bg-white text-xs"></select>
+              <input id="szHeadline" type="range" min="22" max="46" value="32" class="w-full accent-stone-900">
+            </div>
+            <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5">
+              <div class="flex justify-between text-[11px] font-semibold"><span>Tên nhân vật</span><span id="valSzN">40px</span></div>
+              <select id="fontName" class="w-full px-2.5 py-2 rounded-xl border border-stone-200 bg-white text-xs"></select>
+              <input id="szName" type="range" min="26" max="54" value="40" class="w-full accent-stone-900">
+            </div>
+            <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5">
+              <div class="flex justify-between text-[11px] font-semibold"><span>Tiêu đề phụ</span><span id="valSzS">11px</span></div>
+              <select id="fontSub" class="w-full px-2.5 py-2 rounded-xl border border-stone-200 bg-white text-xs"></select>
+              <input id="szSub" type="range" min="9" max="15" value="11" class="w-full accent-stone-900">
+            </div>
+            <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5">
+              <div class="flex justify-between text-[11px] font-semibold"><span>Nội dung</span><span id="valSzB">13px</span></div>
+              <select id="fontBody" class="w-full px-2.5 py-2 rounded-xl border border-stone-200 bg-white text-xs"></select>
+              <input id="szBody" type="range" min="11" max="17" value="13" class="w-full accent-stone-900">
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: DECOR -->
+        <div id="tab-decor" class="tab-pane hidden space-y-4">
+          <div>
+            <p class="text-xs font-bold text-stone-900 mb-2">Kiểu khung viền</p>
+            <select id="selFrame" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium">
+              <option value="frame-minimal">Khung trơn tối giản</option>
+              <option value="frame-arch">Khung vòm cong (Arch)</option>
+              <option value="frame-stamp">Khung tem thư (Stamp)</option>
+              <option value="frame-lace">Khung ren mảnh (Lace)</option>
+              <option value="frame-double">Khung kép tạp chí (Double)</option>
+              <option value="frame-film">Khung phim 35mm</option>
+            </select>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-stone-900 mb-2">Hiệu ứng chuyển động nền</p>
+            <select id="selFx" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium">
+              <option value="none">Tắt hiệu ứng động</option>
+              <option value="sparkles">Lấp lánh nhẹ (Sparkles)</option>
+              <option value="petals">Cánh hoa rơi (Falling petals)</option>
+              <option value="butterflies">Bướm bay chậm (Butterflies)</option>
+            </select>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-bold text-stone-900">Sticker SVG thủ công</p>
+              <button id="btnClearStickers" type="button" class="text-[11px] text-rose-600 font-medium hover:underline">Xoá hết</button>
+            </div>
+            <div id="stickerPalette" class="grid grid-cols-4 gap-2"></div>
+            <p class="text-[10px] text-stone-500 mt-2">* Chạm để thêm sticker vào thiệp. Kéo thả để di chuyển. Nhấn đúp (double-tap) vào sticker để xoá.</p>
+          </div>
+        </div>
+
+        <!-- TAB 4: NHẠC -->
+        <div id="tab-music" class="tab-pane hidden space-y-4">
+          <div class="space-y-2">
+            <p class="text-xs font-bold text-stone-900">Hộp nhạc tích hợp sẵn (Web Audio API)</p>
+            <select id="selMusic" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium">
+              <option value="musicbox">Giai điệu 1 — Hộp nhạc kỷ niệm</option>
+              <option value="piano">Giai điệu 2 — Piano nhẹ nhàng</option>
+              <option value="bright">Giai điệu 3 — Sáng tươi tốt nghiệp</option>
+              <option value="off">Tắt nhạc</option>
+              <option value="custom">Nhạc MP3 cá nhân</option>
+            </select>
+            <button id="btnTestMusic" type="button" class="w-full py-2.5 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 active:scale-95 transition">
+              ▶ Bật / Tắt thử nhạc nền
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100 space-y-2">
+            <p class="text-xs font-bold text-stone-900">Tải file nhạc .MP3 từ máy</p>
+            <label class="flex items-center justify-center gap-2 w-full py-3 rounded-2xl border border-dashed border-stone-400 bg-stone-50 text-xs cursor-pointer hover:bg-stone-100">
+              <span>🎵 Chọn file .MP3 (từ app Tệp/Files)</span>
+              <input id="inpMusic" type="file" accept="audio/*" class="hidden">
+            </label>
+            <p id="musicName" class="text-[11px] text-center text-stone-600 truncate"></p>
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
+              <strong>Lưu ý trên iPhone:</strong> Nhạc trong app NCT bị khóa bản quyền nên không chọn trực tiếp được. Bạn hãy tải file <code>.mp3</code> vào app <strong>Tệp (Files)</strong> rồi chọn ở đây, hoặc dùng sẵn 3 giai điệu hộp nhạc bên trên để mọi người mở link đều tự nghe được.
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: GỬI LINK THEO TÊN -->
+        <div id="tab-share" class="tab-pane hidden space-y-4">
+          <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 space-y-2.5">
+            <div>
+              <p class="text-xs font-bold text-stone-900">🔗 Tạo & Copy Link Mời Theo Tên</p>
+              <p class="text-[11px] text-stone-500 mt-0.5">Đọc tham số <code>?to=</code> hoặc <code>?ten=</code> tự động để đổi lời chào trên bìa mà không ghi đè bản nháp gốc.</p>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-semibold text-stone-700">Tên người nhận</label>
+              <input id="inpShareGuest" placeholder="VD: Minh, Lan Anh, Cả lớp 12A1..." class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:border-stone-900">
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-semibold text-stone-700">Base URL (Link web gốc)</label>
+                <button id="btnResetBaseUrl" type="button" class="text-[10px] text-stone-500 underline">Dùng link hiện tại</button>
+              </div>
+              <input id="inpBaseUrl" placeholder="https://ten-web.netlify.app/" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-[11px] text-stone-700 focus:outline-none focus:border-stone-900">
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button id="btnCreateCopyLink" type="button" class="py-2.5 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 active:scale-95 transition">
+                Tạo & Copy link mời
+              </button>
+              <button id="btnPreviewGuest" type="button" class="py-2.5 rounded-xl bg-white border border-stone-300 text-stone-800 text-xs font-semibold hover:bg-stone-100 active:scale-95 transition">
+                👁 Xem thử tên này
+              </button>
+            </div>
+            <button id="btnClearPreviewGuest" type="button" class="hidden w-full py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-medium">
+              ↩ Quay về lời chào mặc định
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-stone-900">Lịch sử link đã tạo (<span id="shareHistoryCount">0</span>)</p>
+              <button id="btnClearShareHistory" type="button" class="text-[10px] text-rose-600 hover:underline">Xóa tất cả</button>
+            </div>
+            <div id="shareHistoryList" class="space-y-2 max-h-52 overflow-y-auto studio-scroll"></div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- RIGHT: LIVE INTERACTIVE PHONE PREVIEW -->
+    <section class="flex-1 flex flex-col items-center justify-center w-full gap-3 order-1 lg:order-2">
+      <div class="flex items-center gap-2 text-xs">
+        <button id="btnResetCover" type="button" class="px-3.5 py-2 rounded-full bg-white border border-stone-300 text-stone-700 hover:bg-stone-50 shadow-sm active:scale-95 transition">↺ Đóng lại bìa</button>
+        <button id="btnQuickSave" type="button" class="px-3.5 py-2 rounded-full bg-stone-900 text-white hover:bg-stone-800 shadow-sm active:scale-95 transition">📲 Lưu trang này</button>
+      </div>
+
+      <div id="phoneFrame" class="relative w-full max-w-[380px] h-[680px] sm:h-[710px] rounded-[40px] overflow-hidden phone-frame" style="background: var(--tpl-bg);">
+        <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-24 h-5 bg-stone-900 rounded-full z-50 pointer-events-none"></div>
+
+        <!-- Floating Music Disc Button -->
+        <button id="btnMusicToggle" type="button" title="Bật/Tắt nhạc" class="absolute bottom-4 right-4 z-40 w-11 h-11 rounded-full bg-stone-900 border-2 border-amber-200 shadow-lg flex items-center justify-center active:scale-95 transition">
+          <div id="vinyl" class="w-full h-full rounded-full flex items-center justify-center">
+            <div class="w-4 h-4 rounded-full bg-amber-200 flex items-center justify-center">
+              <div class="w-1.5 h-1.5 rounded-full bg-stone-900"></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- Page Dots (5 pages) -->
+        <div class="absolute right-2.5 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2">
+          <button data-goto="0" type="button" class="dot-btn w-2.5 h-2.5 rounded-full bg-stone-900 ring-2 ring-white/80 transition"></button>
+          <button data-goto="1" type="button" class="dot-btn w-2 h-2 rounded-full bg-white/75 transition"></button>
+          <button data-goto="2" type="button" class="dot-btn w-2 h-2 rounded-full bg-white/75 transition"></button>
+          <button data-goto="3" type="button" class="dot-btn w-2 h-2 rounded-full bg-white/75 transition"></button>
+          <button data-goto="4" type="button" class="dot-btn w-2 h-2 rounded-full bg-white/75 transition"></button>
+        </div>
+
+        <!-- Animated Overlay -->
+        <div id="fxLayer" class="absolute inset-0 pointer-events-none z-20 overflow-hidden"></div>
+
+        <!-- Draggable SVG Stickers -->
+        <div id="stickerLayer" class="absolute inset-0 z-30 pointer-events-none"></div>
+
+        <!-- 5 SCROLLABLE CARD PAGES -->
+        <div id="inviteViewport" class="invite-viewport w-full h-full overflow-y-auto flex flex-col">
+
+          <!-- PAGE 0: COVER -->
+          <section id="page-0" class="invite-page h-full p-6 text-center" style="background: var(--tpl-bg);">
+            <div id="coverLayer" class="cover-layer cover-fade flex items-center justify-center">
+              <div class="panel-l"></div>
+              <div class="panel-r"></div>
+              <div class="flap"></div>
+              <button id="coverTrigger" type="button" class="cover-card frame-target absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[84%] max-w-[295px] p-7 shadow-2xl text-center cursor-pointer transition hover:scale-[1.02]" style="background: var(--tpl-card);">
+                <p id="greetingText" class="t-sub uppercase mb-3">Gửi bạn thân mến</p>
+                <h2 class="t-headline mb-2" data-bind="headline">Graduation Invitation</h2>
+                <div class="w-12 h-px mx-auto my-3" style="background: var(--tpl-accent);"></div>
+                <p class="t-name mb-5" data-bind="name">Trương Linh Đan</p>
+                <span class="inline-block px-5 py-2.5 rounded-full text-xs font-semibold text-white shadow-sm" style="background: var(--tpl-primary);">Chạm để mở thiệp</span>
+              </button>
+            </div>
+            <div class="space-y-3">
+              <p class="t-sub uppercase" data-bind="school">THPT Bắc Ninh • 2023 - 2026</p>
+              <h2 class="t-headline" data-bind="headline">Graduation Invitation</h2>
+              <p class="t-name" data-bind="name">Trương Linh Đan</p>
+              <button data-goto="1" type="button" class="mt-4 px-5 py-2.5 rounded-full text-xs font-semibold text-white shadow-sm" style="background: var(--tpl-primary);">↓ Lướt xem thiệp</button>
+            </div>
+          </section>
+
+          <!-- PAGE 1: INVITATION & OPTIONAL SINGLE PORTRAIT -->
+          <section id="page-1" class="invite-page h-full p-6 text-center" style="background: var(--tpl-bg2);">
+            <div class="frame-target w-full max-w-[315px] p-6 shadow-lg flex flex-col items-center gap-3.5" style="background: var(--tpl-card);">
+              <p class="t-sub uppercase" data-bind="school">THPT Bắc Ninh • 2023 - 2026</p>
+              <div id="portraitContainer" class="hidden w-40 h-52 overflow-hidden rounded-2xl shadow-md border-2 border-white">
+                <img id="imgPortrait" alt="Ảnh chân dung" class="w-full h-full object-cover" crossorigin="anonymous">
+              </div>
+              <div id="monogramBadge" class="w-14 h-14 rounded-full border flex items-center justify-center font-serif text-lg" style="border-color: var(--tpl-border); color: var(--tpl-primary);">26</div>
+              <p class="t-body" data-bind="inviteText">Trân trọng kính mời bạn đến chung vui trong lễ tốt nghiệp của</p>
+              <h2 class="t-name" data-bind="name">Trương Linh Đan</h2>
+            </div>
+          </section>
+
+          <!-- PAGE 2: DETAILS (DATE & TIME) -->
+          <section id="page-2" class="invite-page h-full p-6 text-center" style="background: var(--tpl-bg);">
+            <div class="frame-target w-full max-w-[310px] p-7 shadow-lg space-y-4" style="background: var(--tpl-card);">
+              <p class="t-sub uppercase">Save The Date</p>
+              <div class="w-12 h-px mx-auto" style="background: var(--tpl-border);"></div>
+              <p class="t-headline text-3xl" data-bind="date">25.12.2026</p>
+              <p class="t-sub font-semibold text-sm" data-bind="time">11:00 AM</p>
+              <div class="w-12 h-px mx-auto" style="background: var(--tpl-border);"></div>
+              <p class="t-body italic" data-bind="message">Sự hiện diện của bạn là món quà ý nghĩa nhất đối với mình trong ngày đặc biệt này!</p>
+            </div>
+          </section>
+
+          <!-- PAGE 3: CONTACT & LOCATION -->
+          <section id="page-3" class="invite-page h-full p-6 text-center" style="background: var(--tpl-bg2);">
+            <div class="frame-target w-full max-w-[310px] p-7 shadow-lg space-y-4" style="background: var(--tpl-card);">
+              <p class="t-sub uppercase">Địa điểm tổ chức</p>
+              <p class="t-body font-semibold text-base" data-bind="location">Trường Trung học phổ thông Bắc Ninh</p>
+              <div class="w-14 h-px mx-auto" style="background: var(--tpl-border);"></div>
+              <p class="t-sub uppercase">Liên hệ</p>
+              <p class="t-headline text-2xl" data-bind="phone">0899 686 225</p>
+              <button data-goto="4" type="button" class="mt-2 px-5 py-2 rounded-full text-xs font-semibold text-white" style="background: var(--tpl-primary);">Xác nhận tham dự ↓</button>
+            </div>
+          </section>
+
+          <!-- PAGE 4: INTERACTIVE RSVP -->
+          <section id="page-4" class="invite-page h-full p-5" style="background: var(--tpl-bg);">
+            <h3 class="t-headline mb-3 text-center">Xác nhận tham dự</h3>
+            <form id="rsvpForm" class="frame-target w-full max-w-[310px] p-5 shadow-lg space-y-3" style="background: var(--tpl-card);">
+              <input id="rsvpName" required placeholder="Tên của bạn..." class="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-900 text-xs">
+              <div class="grid grid-cols-2 gap-2 text-xs text-stone-800">
+                <label class="flex items-center gap-1.5 p-2.5 rounded-xl bg-stone-100 cursor-pointer">
+                  <input type="radio" name="attend" value="yes" checked><span>Mình sẽ đến!</span>
+                </label>
+                <label class="flex items-center gap-1.5 p-2.5 rounded-xl bg-stone-100 cursor-pointer">
+                  <input type="radio" name="attend" value="no"><span>Mình bận rồi</span>
+                </label>
+              </div>
+              <textarea id="rsvpNote" rows="2" placeholder="Gửi lời chúc đến mình..." class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-stone-900 text-xs"></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-full text-xs font-semibold text-white shadow-sm active:scale-95 transition" style="background: var(--tpl-primary);">Gửi xác nhận</button>
+            </form>
+            <div id="wishesBox" class="w-full max-w-[310px] mt-3 space-y-1.5 max-h-24 overflow-y-auto studio-scroll"></div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM TAB BAR -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200 grid grid-cols-5 text-[10px] font-semibold">
+    <button data-tab="style" type="button" class="studio-tab mobile-tab py-2.5 flex flex-col items-center gap-0.5 text-stone-900"><span>🎨</span><span>Mẫu</span></button>
+    <button data-tab="font" type="button" class="studio-tab mobile-tab py-2.5 flex flex-col items-center gap-0.5 text-stone-500"><span>Aa</span><span>Chữ</span></button>
+    <button data-tab="decor" type="button" class="studio-tab mobile-tab py-2.5 flex flex-col items-center gap-0.5 text-stone-500"><span>✨</span><span>Decor</span></button>
+    <button data-tab="music" type="button" class="studio-tab mobile-tab py-2.5 flex flex-col items-center gap-0.5 text-stone-500"><span>🎵</span><span>Nhạc</span></button>
+    <button data-tab="share" type="button" class="studio-tab mobile-tab py-2.5 flex flex-col items-center gap-0.5 text-stone-500"><span>🔗</span><span>Link</span></button>
+  </nav>
+
+  <!-- IPHONE PHOTOS SAVE MODAL -->
+  <div id="saveModal" class="fixed inset-0 z-[90] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-stone-900">📲 Lưu về Ảnh (iPhone)</h3>
+          <p class="text-[11px] text-stone-500">Xuất ảnh PNG nét cao 2x</p>
+        </div>
+        <button id="btnCloseSaveModal" type="button" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold">✕</button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <span class="font-medium text-stone-700">Chọn trang lưu:</span>
+        <select id="selExportPage" class="px-3 py-2 rounded-xl border border-stone-300 bg-stone-50 font-medium">
+          <option value="0">Trang 1 — Bìa mở đầu</option>
+          <option value="1">Trang 2 — Lời mời & Chân dung</option>
+          <option value="2">Trang 3 — Thời gian</option>
+          <option value="3">Trang 4 — Địa điểm & Liên hệ</option>
+          <option value="4">Trang 5 — Xác nhận tham dự</option>
+        </select>
+      </div>
+
+      <button id="btnRenderPng" type="button" class="w-full py-2.5 rounded-2xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 active:scale-95 transition">
+        Tạo ảnh nét cao 2x
+      </button>
+
+      <div id="exportResult" class="hidden space-y-3 pt-2 border-t border-stone-100">
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
+          <strong>Mẹo lưu vào Ảnh iPhone:</strong> Bấm <strong>"Lưu hình ảnh (iOS Share)"</strong> → chọn <strong>"Lưu hình ảnh"</strong>. Hoặc <strong>nhấn giữ trực tiếp vào ảnh bên dưới → chọn "Lưu vào Ảnh"</strong>.
+        </div>
+        <div class="flex justify-center bg-stone-100 p-2 rounded-2xl border border-stone-200">
+          <img id="exportImg" alt="Ảnh thiệp kỷ yếu" class="max-h-72 rounded-xl shadow-md">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="btnIosShare" type="button" class="py-2.5 px-3 rounded-2xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition">
+            Lưu hình ảnh (iOS Share)
+          </button>
+          <button id="btnDownloadPng" type="button" class="py-2.5 px-3 rounded-2xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition">
+            Tải file PNG
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 translate-y-10 opacity-0 z-[100] px-4 py-2.5 rounded-full bg-stone-900 text-white text-xs shadow-xl pointer-events-none whitespace-nowrap"></div>
+
+  <audio id="customAudio" loop></audio>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ===== 16 VIETNAMESE-READY GOOGLE FONTS =====
+      var FONTS = [
+        ["'Playfair Display', serif", "Playfair Display (Editorial)"],
+        ["'Cormorant Garamond', serif", "Cormorant Garamond (Cổ điển)"],
+        ["'Prata', serif", "Prata (Bìa tạp chí)"],
+        ["'Lora', serif", "Lora (Thanh lịch)"],
+        ["'Fraunces', serif", "Fraunces (Retro tinh tế)"],
+        ["'Great Vibes', cursive", "Great Vibes (Calligraphy)"],
+        ["'Dancing Script', cursive", "Dancing Script (Viết tay)"],
+        ["'Pacifico', cursive", "Pacifico (Tròn mềm)"],
+        ["'Caveat', cursive", "Caveat (Bút lông)"],
+        ["'Charm', cursive", "Charm (Nét bút Việt)"],
+        ["'Be Vietnam Pro', sans-serif", "Be Vietnam Pro (Chuẩn Việt)"],
+        ["'Montserrat', sans-serif", "Montserrat (Hiện đại)"],
+        ["'Quicksand', sans-serif", "Quicksand (Dịu dàng)"],
+        ["'Plus Jakarta Sans', sans-serif", "Plus Jakarta Sans (Tối giản)"],
+        ["'Manrope', sans-serif", "Manrope (Gọn gàng)"],
+        ["'Space Grotesk', sans-serif", "Space Grotesk (Cá tính)"]
+      ];
+
+      // ===== 10 DISTINCT TEMPLATES =====
+      var TEMPLATES = {
+        vogue: { name: "Vogue Editorial", tag: "High-Fashion", bg: "#FAF9F7", bg2: "#F1EFEA", card: "#FFFFFF", primary: "#18181B", accent: "#71717A", text: "#18181B", border: "#D4D4D8", frame: "frame-double", cover: "fade", fx: "none", fonts: { h: "'Prata', serif", n: "'Playfair Display', serif", s: "'Montserrat', sans-serif", b: "'Be Vietnam Pro', sans-serif" } },
+        film: { name: "35mm Kodak Film", tag: "Warm Analog", bg: "#201E1D", bg2: "#2C2927", card: "#FAF5ED", primary: "#9A6238", accent: "#B8845A", text: "#2A2421", border: "#9A6238", frame: "frame-film", cover: "fade", fx: "sparkles", fonts: { h: "'Space Grotesk', sans-serif", n: "'Caveat', cursive", s: "'Montserrat', sans-serif", b: "'Manrope', sans-serif" } },
+        news: { name: "Classic Newspaper", tag: "Vintage Press", bg: "#EFE8DC", bg2: "#E4DACB", card: "#F8F3EB", primary: "#3A2E25", accent: "#7A695A", text: "#2B221B", border: "#5C4C3E", frame: "frame-double", cover: "fade", fx: "none", fonts: { h: "'Playfair Display', serif", n: "'Cormorant Garamond', serif", s: "'Montserrat', sans-serif", b: "'Lora', serif" } },
+        wabi: { name: "Wabi-Sabi Paper", tag: "Kraft Arch", bg: "#F3ECE2", bg2: "#E9DFD1", card: "#FBF8F3", primary: "#8C543A", accent: "#A88875", text: "#3B2F2A", border: "#CBBAA9", frame: "frame-arch", cover: "envelope", fx: "petals", fonts: { h: "'Fraunces', serif", n: "'Charm', cursive", s: "'Plus Jakarta Sans', sans-serif", b: "'Be Vietnam Pro', sans-serif" } },
+        navy: { name: "Midnight Navy Gold", tag: "Champagne", bg: "#111B2E", bg2: "#182640", card: "#1A2945", primary: "#D8BE8B", accent: "#B59C6B", text: "#F6EFE2", border: "#C4A874", frame: "frame-double", cover: "curtain", fx: "sparkles", fonts: { h: "'Playfair Display', serif", n: "'Great Vibes', cursive", s: "'Montserrat', sans-serif", b: "'Manrope', sans-serif" } },
+        peach: { name: "Peach Sorbet", tag: "Warm Summer", bg: "#FFF2E8", bg2: "#FCE5D4", card: "#FFFFFF", primary: "#C86B43", accent: "#DC9A7A", text: "#4A2B1D", border: "#ECC7B0", frame: "frame-arch", cover: "envelope", fx: "petals", fonts: { h: "'Fraunces', serif", n: "'Dancing Script', cursive", s: "'Quicksand', sans-serif", b: "'Be Vietnam Pro', sans-serif" } },
+        nordic: { name: "Nordic Forest", tag: "Botanical", bg: "#EBF0EB", bg2: "#DFE7DF", card: "#FCFBF7", primary: "#3E5945", accent: "#748A77", text: "#26362A", border: "#B7C4B8", frame: "frame-lace", cover: "curtain", fx: "butterflies", fonts: { h: "'Cormorant Garamond', serif", n: "'Great Vibes', cursive", s: "'Montserrat', sans-serif", b: "'Lora', serif" } },
+        terra: { name: "Terracotta Sun", tag: "Mediterranean", bg: "#F7EBE3", bg2: "#EEDDD2", card: "#FFFBF7", primary: "#A64B2A", accent: "#C97D5D", text: "#422114", border: "#D9B39E", frame: "frame-arch", cover: "fade", fx: "sparkles", fonts: { h: "'Prata', serif", n: "'Pacifico', cursive", s: "'Plus Jakarta Sans', sans-serif", b: "'Be Vietnam Pro', sans-serif" } },
+        mono: { name: "Monochrome Studio", tag: "Architectural", bg: "#E5E5E5", bg2: "#D8D8D8", card: "#FFFFFF", primary: "#111111", accent: "#525252", text: "#111111", border: "#111111", frame: "frame-minimal", cover: "fade", fx: "none", fonts: { h: "'Space Grotesk', sans-serif", n: "'Playfair Display', serif", s: "'Montserrat', sans-serif", b: "'Plus Jakarta Sans', sans-serif" } },
+        rose: { name: "Dusty Rose Lace", tag: "Coquette", bg: "#FBF1F2", bg2: "#F4E4E6", card: "#FFFFFF", primary: "#9B606A", accent: "#C4979E", text: "#4A2C32", border: "#E0C2C7", frame: "frame-stamp", cover: "envelope", fx: "petals", fonts: { h: "'Cormorant Garamond', serif", n: "'Dancing Script', cursive", s: "'Quicksand', sans-serif", b: "'Lora', serif" } }
+      };
+
+      // ===== 7 HANDCRAFTED INLINE SVG STICKERS =====
+      var STICKERS = [
+        { id: "cap", name: "Mũ TN", svg: '<svg width="46" height="36" viewBox="0 0 60 48"><polygon points="30,4 58,18 30,32 2,18" fill="#27272A"/><path d="M14,24 V36 C14,42 46,42 46,36 V24 L30,32 Z" fill="#3F3F46"/><line x1="50" y1="22" x2="50" y2="40" stroke="#C8A96B" stroke-width="2.5"/><circle cx="50" cy="40" r="3" fill="#C8A96B"/></svg>' },
+        { id: "wax", name: "Dấu sáp", svg: '<svg width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#9E4B4B"/><circle cx="24" cy="24" r="14" fill="none" stroke="#E8B4B4" stroke-width="1.3" stroke-dasharray="3 2"/><text x="24" y="29" text-anchor="middle" fill="#FDF2F2" font-size="13" font-family="serif">26</text></svg>' },
+        { id: "tape", name: "Băng keo", svg: '<svg width="52" height="22" viewBox="0 0 80 30"><rect x="2" y="4" width="76" height="22" rx="2" fill="#E8DCC8" opacity="0.88" stroke="#CFC0A6" stroke-width="1" stroke-dasharray="3 2"/></svg>' },
+        { id: "flower", name: "Hoa", svg: '<svg width="40" height="40" viewBox="0 0 48 48"><g fill="#FFFFFF" stroke="#D4CFC7" stroke-width="0.6"><ellipse cx="24" cy="11" rx="4.5" ry="9"/><ellipse cx="24" cy="37" rx="4.5" ry="9"/><ellipse cx="11" cy="24" rx="9" ry="4.5"/><ellipse cx="37" cy="24" rx="9" ry="4.5"/></g><circle cx="24" cy="24" r="5" fill="#E6C26E"/></svg>' },
+        { id: "sparkle", name: "Lấp lánh", svg: '<svg width="36" height="36" viewBox="0 0 48 48"><path d="M24 2 L28 19 L46 24 L28 29 L24 46 L20 29 L2 24 L20 19 Z" fill="#D8BE8B"/></svg>' },
+        { id: "butterfly", name: "Bướm", svg: '<svg width="44" height="34" viewBox="0 0 60 44"><path d="M30 22 C16 4, 2 10, 12 24 C6 36, 22 40, 30 26 Z" fill="#C9D8C5" stroke="#6E8A68" stroke-width="1.2"/><path d="M30 22 C44 4, 58 10, 48 24 C54 36, 38 40, 30 26 Z" fill="#C9D8C5" stroke="#6E8A68" stroke-width="1.2"/><line x1="30" y1="14" x2="30" y2="30" stroke="#4A5E46" stroke-width="1.6"/></svg>' },
+        { id: "bow", name: "Nơ", svg: '<svg width="46" height="36" viewBox="0 0 60 44"><path d="M30 22 C12 4, 4 14, 10 26 C14 32, 24 28, 30 22Z" fill="#D49AA3" opacity="0.9"/><path d="M30 22 C48 4, 56 14, 50 26 C46 32, 36 28, 30 22Z" fill="#D49AA3" opacity="0.9"/><circle cx="30" cy="22" r="4.5" fill="#F4DCE0"/></svg>' }
+      ];
+
+      // ===== DEFAULT STATE & SAFE STORAGE =====
+      var STORAGE_KEY = "ky_yeu_studio_clean_v1";
+      var LINK_HISTORY_KEY = "ky_yeu_studio_links_v1";
+
+      function getDefaultState() {
+        var t = TEMPLATES.vogue;
+        return {
+          tpl: "vogue",
+          bg: t.bg, bg2: t.bg2, primary: t.primary, accent: t.accent, border: t.border,
+          frame: t.frame,
+          cover: t.cover,
+          fx: t.fx,
+          fonts: { h: t.fonts.h, n: t.fonts.n, s: t.fonts.s, b: t.fonts.b },
+          sizes: { h: 32, n: 40, s: 11, b: 13 },
+          fields: {
+            greeting: "Gửi bạn thân mến",
+            headline: "Graduation Invitation",
+            name: "Trương Linh Đan",
+            school: "THPT Bắc Ninh • 2023 - 2026",
+            date: "25.12.2026",
+            time: "11:00 AM",
+            location: "Trường Trung học phổ thông Bắc Ninh",
+            phone: "0899 686 225",
+            inviteText: "Trân trọng kính mời bạn đến chung vui trong lễ tốt nghiệp của",
+            message: "Sự hiện diện của bạn là món quà ý nghĩa nhất đối với mình trong ngày đặc biệt này!"
+          },
+          portrait: "",
+          stickers: [],
+          wishes: [{ name: "Minh Anh", note: "Chúc Đan tốt nghiệp thật rực rỡ nhé!" }],
+          music: "musicbox"
+        };
+      }
+
+      var state = getDefaultState();
+      var currentPage = 0;
+      var exportBlob = null;
+      var exportDataUrl = "";
+      var saveTimer = null;
+      var activeGuestGreeting = "";
+      var toastTimer = null;
+
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("translate-y-10", "opacity-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add("translate-y-10", "opacity-0");
+        }, 2600);
+      }
+
+      function setSaveStatus(text, isSaving) {
+        var el = document.getElementById("saveStatus");
+        if (!el) return;
+        el.innerHTML = isSaving
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>' + text
+          : '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>' + text;
+      }
+
+      function triggerAutoSave() {
+        setSaveStatus("Đang lưu...", true);
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(function () {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            setSaveStatus("Đã tự động lưu ✓", false);
+          } catch (e) {
+            setSaveStatus("Bộ nhớ đầy", true);
+          }
+        }, 350);
+      }
+
+      function loadAutoSave() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && parsed.fields) {
+            state = Object.assign(getDefaultState(), parsed);
+            state.fields = Object.assign(getDefaultState().fields, parsed.fields || {});
+            state.fonts = Object.assign(getDefaultState().fonts, parsed.fonts || {});
+            state.sizes = Object.assign(getDefaultState().sizes, parsed.sizes || {});
+            if (!Array.isArray(state.stickers)) state.stickers = [];
+            if (!Array.isArray(state.wishes)) state.wishes = [];
+          }
+        } catch (e) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        }
+      }
+
+      // ===== URL ?to= / ?ten= PERSONALIZATION =====
+      function applyUrlGuest() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var guest = (params.get("to") || params.get("ten") || "").trim();
+          if (guest) {
+            activeGuestGreeting = "Gửi bạn " + guest + " thân mến";
+          }
+        } catch (e) {}
+      }
+
+      function applyGreetingDisplay() {
+        var el = document.getElementById("greetingText");
+        if (el) el.textContent = activeGuestGreeting || state.fields.greeting;
+      }
+
+      // ===== CLIPBOARD HELPER =====
+      function copyTextSafe(text, successMsg) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          toast(successMsg || "Đã sao chép!");
+        } catch (e) {
+          toast("Không tự copy được, hãy nhấn giữ link để chép.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function getDefaultBaseUrl() {
+        try {
+          return window.location.href.split("?")[0];
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function buildGuestUrl(base, guest) {
+        var clean = (base || getDefaultBaseUrl()).trim().split("?")[0];
+        if (!guest) return clean;
+        return clean + "?to=" + encodeURIComponent(guest);
+      }
+
+      function getShareHistory() {
+        try {
+          var raw = localStorage.getItem(LINK_HISTORY_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveShareHistory(list) {
+        try {
+          localStorage.setItem(LINK_HISTORY_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function renderShareHistory() {
+        var list = getShareHistory();
+        var box = document.getElementById("shareHistoryList");
+        var countEl = document.getElementById("shareHistoryCount");
+        if (!box || !countEl) return;
+        countEl.textContent = String(list.length);
+        if (!list.length) {
+          box.innerHTML = '<div class="p-3 rounded-2xl border border-dashed border-stone-200 text-center text-[11px] text-stone-400">Chưa có link nào. Nhập tên người nhận rồi bấm "Tạo & Copy link mời".</div>';
+          return;
+        }
+        box.innerHTML = "";
+        list.forEach(function (item, idx) {
+          var row = document.createElement("div");
+          row.className = "p-2.5 rounded-2xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2";
+
+          var info = document.createElement("div");
+          info.className = "min-w-0 flex-1";
+          var pName = document.createElement("p");
+          pName.className = "text-xs font-bold text-stone-900 truncate";
+          pName.textContent = item.name;
+          var pUrl = document.createElement("p");
+          pUrl.className = "text-[10px] text-stone-500 truncate";
+          pUrl.textContent = item.url;
+          info.appendChild(pName);
+          info.appendChild(pUrl);
+
+          var btns = document.createElement("div");
+          btns.className = "flex items-center gap-1 shrink-0";
+          var bCopy = document.createElement("button");
+          bCopy.type = "button";
+          bCopy.className = "px-2.5 py-1.5 rounded-lg bg-stone-900 text-white text-[10px] font-semibold";
+          bCopy.textContent = "Copy";
+          bCopy.addEventListener("click", function () {
+            copyTextSafe(item.url, "Đã copy link của " + item.name + "!");
+          });
+
+          var bDel = document.createElement("button");
+          bDel.type = "button";
+          bDel.className = "px-2 py-1.5 rounded-lg bg-white border border-stone-200 text-rose-600 text-[10px] font-semibold";
+          bDel.textContent = "Xóa";
+          bDel.addEventListener("click", function () {
+            var updated = getShareHistory();
+            updated.splice(idx, 1);
+            saveShareHistory(updated);
+            renderShareHistory();
+            toast("Đã xóa khỏi lịch sử.");
+          });
+
+          btns.appendChild(bCopy);
+          btns.appendChild(bDel);
+          row.appendChild(info);
+          row.appendChild(btns);
+          box.appendChild(row);
+        });
+      }
+
+      // ===== BUILD UI CONTROLS =====
+      function buildControls() {
+        var tplGrid = document.getElementById("templateGrid");
+        Object.keys(TEMPLATES).forEach(function (k) {
+          var t = TEMPLATES[k];
+          var b = document.createElement("button");
+          b.type = "button";
+          b.dataset.tpl = k;
+          b.className = "tpl-btn p-2.5 rounded-2xl border-2 text-left transition active:scale-95";
+          b.style.background = t.bg;
+          b.innerHTML = '<div class="text-[11px] font-bold" style="color:' + t.text + '">' + t.name + '</div><div class="text-[10px] opacity-75" style="color:' + t.text + '">' + t.tag + '</div>';
+          b.addEventListener("click", function () {
+            state.tpl = k;
+            state.bg = t.bg; state.bg2 = t.bg2; state.primary = t.primary; state.accent = t.accent; state.border = t.border;
+            state.frame = t.frame; state.cover = t.cover; state.fx = t.fx;
+            state.fonts = { h: t.fonts.h, n: t.fonts.n, s: t.fonts.s, b: t.fonts.b };
+            syncUI();
+            triggerAutoSave();
+            toast("Đã chọn mẫu: " + t.name);
+          });
+          tplGrid.appendChild(b);
+        });
+
+        ["fontHeadline", "fontName", "fontSub", "fontBody"].forEach(function (id) {
+          var sel = document.getElementById(id);
+          FONTS.forEach(function (pair) {
+            var o = document.createElement("option");
+            o.value = pair[0];
+            o.textContent = pair[1];
+            sel.appendChild(o);
+          });
+        });
+
+        var stickerPal = document.getElementById("stickerPalette");
+        STICKERS.forEach(function (s) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "p-2 rounded-xl border border-stone-200 bg-stone-50 hover:border-stone-900 flex flex-col items-center gap-1 text-[9px] active:scale-95 transition";
+          b.innerHTML = s.svg + "<span>" + s.name + "</span>";
+          b.addEventListener("click", function () {
+            state.stickers.push({ id: Date.now(), svgId: s.id, x: 18 + Math.random() * 52, y: 18 + Math.random() * 52 });
+            renderStickers();
+            triggerAutoSave();
+            toast("Đã thêm sticker — kéo để di chuyển, nhấn đúp để xoá");
+          });
+          stickerPal.appendChild(b);
+        });
+      }
+
+      // ===== SYNC UI =====
+      function syncUI() {
+        var t = TEMPLATES[state.tpl] || TEMPLATES.vogue;
+        var r = document.documentElement.style;
+        r.setProperty("--tpl-bg", state.bg);
+        r.setProperty("--tpl-bg2", state.bg2);
+        r.setProperty("--tpl-card", t.card);
+        r.setProperty("--tpl-primary", state.primary);
+        r.setProperty("--tpl-accent", state.accent);
+        r.setProperty("--tpl-text", t.text);
+        r.setProperty("--tpl-border", state.border);
+
+        r.setProperty("--font-headline", state.fonts.h);
+        r.setProperty("--font-name", state.fonts.n);
+        r.setProperty("--font-sub", state.fonts.s);
+        r.setProperty("--font-body", state.fonts.b);
+
+        r.setProperty("--sz-headline", state.sizes.h + "px");
+        r.setProperty("--sz-name", state.sizes.n + "px");
+        r.setProperty("--sz-sub", state.sizes.s + "px");
+        r.setProperty("--sz-body", state.sizes.b + "px");
+
+        document.getElementById("valSzH").textContent = state.sizes.h + "px";
+        document.getElementById("valSzN").textContent = state.sizes.n + "px";
+        document.getElementById("valSzS").textContent = state.sizes.s + "px";
+        document.getElementById("valSzB").textContent = state.sizes.b + "px";
+
+        document.getElementById("colBg").value = state.bg;
+        document.getElementById("colPrimary").value = state.primary;
+        document.getElementById("colAccent").value = state.accent;
+        document.getElementById("colBorder").value = state.border;
+        document.getElementById("selFrame").value = state.frame;
+        document.getElementById("selFx").value = state.fx;
+        document.getElementById("selMusic").value = state.music;
+        document.getElementById("fontHeadline").value = state.fonts.h;
+        document.getElementById("fontName").value = state.fonts.n;
+        document.getElementById("fontSub").value = state.fonts.s;
+        document.getElementById("fontBody").value = state.fonts.b;
+
+        document.querySelectorAll(".frame-target").forEach(function (el) {
+          el.classList.remove("frame-minimal", "frame-arch", "frame-stamp", "frame-lace", "frame-double", "frame-film");
+          el.classList.add(state.frame);
+        });
+
+        document.getElementById("coverLayer").className = "cover-layer cover-" + state.cover + " flex items-center justify-center";
+        document.querySelectorAll(".cover-btn").forEach(function (b) {
+          var active = b.dataset.cover === state.cover;
+          b.className = active
+            ? "cover-btn py-2.5 rounded-xl border border-stone-900 bg-stone-900 text-white font-medium"
+            : "cover-btn py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 font-medium";
+        });
+
+        document.querySelectorAll(".tpl-btn").forEach(function (b) {
+          b.style.borderColor = b.dataset.tpl === state.tpl ? "#1C1917" : "#E7E5E4";
+        });
+
+        Object.keys(state.fields).forEach(function (k) {
+          var v = state.fields[k];
+          document.querySelectorAll('[data-bind="' + k + '"]').forEach(function (el) { el.textContent = v; });
+          var inp = document.querySelector('.field-inp[data-field="' + k + '"]');
+          if (inp && inp.value !== v) inp.value = v;
+        });
+        applyGreetingDisplay();
+
+        var pc = document.getElementById("portraitContainer");
+        var mb = document.getElementById("monogramBadge");
+        if (state.portrait) {
+          document.getElementById("imgPortrait").src = state.portrait;
+          pc.classList.remove("hidden");
+          mb.classList.add("hidden");
+        } else {
+          pc.classList.add("hidden");
+          mb.classList.remove("hidden");
+        }
+
+        renderFX();
+        renderStickers();
+        renderWishes();
+      }
+
+      function renderFX() {
+        var layer = document.getElementById("fxLayer");
+        layer.innerHTML = "";
+        if (state.fx === "petals") {
+          for (var i = 0; i < 10; i++) {
+            var p = document.createElement("div");
+            p.className = "absolute fx-petal";
+            p.style.cssText = "top:-16px;left:" + (6 + (i * 11) % 88) + "%;width:10px;height:6px;background:" + (i % 2 ? "#F4DCE0" : "#FFFFFF") + ";border-radius:100% 0 100% 0;animation-duration:" + (6.5 + (i % 4) * 1.4) + "s;animation-delay:-" + i + "s;";
+            layer.appendChild(p);
+          }
+        } else if (state.fx === "sparkles") {
+          for (var j = 0; j < 14; j++) {
+            var s = document.createElement("div");
+            s.className = "absolute fx-sparkle text-amber-300 text-xs";
+            s.textContent = "✦";
+            s.style.cssText = "top:" + (6 + (j * 11) % 86) + "%;left:" + (5 + (j * 17) % 88) + "%;animation-duration:" + (2 + (j % 3)) + "s;animation-delay:" + (j * 0.25) + "s;";
+            layer.appendChild(s);
+          }
+        } else if (state.fx === "butterflies") {
+          var bf = STICKERS.filter(function (x) { return x.id === "butterfly"; })[0];
+          if (bf) {
+            [{ t: "18%", l: "10%" }, { t: "62%", l: "66%" }].forEach(function (pos) {
+              var el = document.createElement("div");
+              el.className = "absolute fx-butterfly opacity-80";
+              el.innerHTML = bf.svg;
+              el.style.cssText = "top:" + pos.t + ";left:" + pos.l + ";";
+              layer.appendChild(el);
+            });
+          }
+        }
+      }
+
+      function renderStickers() {
+        var layer = document.getElementById("stickerLayer");
+        layer.innerHTML = "";
+        state.stickers.forEach(function (s, idx) {
+          var def = STICKERS.filter(function (x) { return x.id === s.svgId; })[0] || STICKERS[0];
+          var el = document.createElement("div");
+          el.className = "absolute cursor-move pointer-events-auto select-none";
+          el.style.cssText = "left:" + s.x + "%;top:" + s.y + "%;";
+          el.innerHTML = def.svg;
+
+          el.addEventListener("dblclick", function () {
+            state.stickers.splice(idx, 1);
+            renderStickers();
+            triggerAutoSave();
+          });
+
+          var dragging = false;
+          function onStart(e) { dragging = true; if (e.cancelable) e.preventDefault(); }
+          function onMove(e) {
+            if (!dragging) return;
+            var r = layer.getBoundingClientRect();
+            var cx = e.touches ? e.touches[0].clientX : e.clientX;
+            var cy = e.touches ? e.touches[0].clientY : e.clientY;
+            s.x = Math.max(0, Math.min(86, ((cx - r.left) / r.width) * 100));
+            s.y = Math.max(0, Math.min(88, ((cy - r.top) / r.height) * 100));
+            el.style.left = s.x + "%";
+            el.style.top = s.y + "%";
+          }
+          function onEnd() {
+            if (dragging) {
+              dragging = false;
+              triggerAutoSave();
+            }
+          }
+          el.addEventListener("mousedown", onStart);
+          el.addEventListener("touchstart", onStart, { passive: false });
+          window.addEventListener("mousemove", onMove);
+          window.addEventListener("touchmove", onMove, { passive: false });
+          window.addEventListener("mouseup", onEnd);
+          window.addEventListener("touchend", onEnd);
+
+          layer.appendChild(el);
+        });
+      }
+
+      function renderWishes() {
+        var box = document.getElementById("wishesBox");
+        box.innerHTML = "";
+        state.wishes.forEach(function (w) {
+          var div = document.createElement("div");
+          div.className = "px-3 py-1.5 rounded-xl bg-white/90 text-[11px] text-stone-800 shadow-sm";
+          var b = document.createElement("b");
+          b.textContent = w.name + ": ";
+          div.appendChild(b);
+          div.appendChild(document.createTextNode(w.note));
+          box.appendChild(div);
+        });
+      }
+
+      // ===== TAB SWITCHING (DESKTOP & MOBILE) =====
+      function activateTab(tabName) {
+        document.querySelectorAll(".studio-tab").forEach(function (b) {
+          var isActive = b.dataset.tab === tabName;
+          if (b.classList.contains("mobile-tab")) {
+            b.classList.toggle("text-stone-900", isActive);
+            b.classList.toggle("text-stone-500", !isActive);
+          } else {
+            b.classList.toggle("border-stone-900", isActive);
+            b.classList.toggle("text-stone-900", isActive);
+            b.classList.toggle("bg-white", isActive);
+            b.classList.toggle("border-transparent", !isActive);
+            b.classList.toggle("text-stone-500", !isActive);
+          }
+        });
+        document.querySelectorAll(".tab-pane").forEach(function (p) {
+          p.classList.toggle("hidden", p.id !== "tab-" + tabName);
+        });
+        if (window.innerWidth < 1024) {
+          var panel = document.getElementById("studioPanel");
+          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      document.querySelectorAll(".studio-tab").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activateTab(btn.dataset.tab);
+        });
+      });
+
+      // ===== MUSIC (WEB AUDIO API + MP3) =====
+      var actx = null;
+      var mTimer = null;
+      var playing = false;
+      var mIdx = 0;
+      var customAudio = document.getElementById("customAudio");
+      var MEL = {
+        musicbox: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46],
+        piano: [440, 523.25, 659.25, 587.33, 523.25, 493.88, 440, 392],
+        bright: [587.33, 739.99, 880, 739.99, 659.25, 783.99, 987.77, 880]
+      };
+
+      function playTone(f) {
+        try {
+          if (!actx) {
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) actx = new AudioCtx();
+          }
+          if (!actx) return;
+          if (actx.state === "suspended") actx.resume();
+          var o = actx.createOscillator();
+          var g = actx.createGain();
+          o.type = "sine";
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0.045, actx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.9);
+          o.connect(g);
+          g.connect(actx.destination);
+          o.start();
+          o.stop(actx.currentTime + 0.95);
+        } catch (e) {}
+      }
+
+      function stopMusic() {
+        clearInterval(mTimer);
+        mTimer = null;
+        try { customAudio.pause(); } catch (e) {}
+        document.getElementById("vinyl").classList.remove("disc-spin");
+        playing = false;
+      }
+
+      function toggleMusic(forcePlay) {
+        if (state.music === "off") { stopMusic(); return; }
+        if (playing && !forcePlay) { stopMusic(); return; }
+        stopMusic();
+        playing = true;
+        document.getElementById("vinyl").classList.add("disc-spin");
+        if (state.music === "custom" && customAudio.src) {
+          customAudio.play().catch(function () {
+            toast("Không thể tự phát file MP3, hãy bấm nút đĩa nhạc.");
+          });
+        } else {
+          var arr = MEL[state.music] || MEL.musicbox;
+          playTone(arr[mIdx++ % arr.length]);
+          mTimer = setInterval(function () {
+            playTone(arr[mIdx++ % arr.length]);
+          }, 640);
+        }
+      }
+
+      // ===== SAVE TO IPHONE PHOTOS MODAL =====
+      var saveModal = document.getElementById("saveModal");
+      function openSaveModal() {
+        document.getElementById("selExportPage").value = String(currentPage);
+        document.getElementById("exportResult").classList.add("hidden");
+        saveModal.classList.remove("hidden");
+      }
+
+      // ===== WIRE ALL EVENTS =====
+      function bindEvents() {
+        document.getElementById("btnResetAll").addEventListener("click", function () {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          state = getDefaultState();
+          activeGuestGreeting = "";
+          document.getElementById("page-0").classList.remove("opened");
+          syncUI();
+          goToPage(0);
+          toast("Đã đặt lại toàn bộ về mặc định!");
+        });
+
+        document.getElementById("btnOpenSaveModal").addEventListener("click", openSaveModal);
+        document.getElementById("btnQuickSave").addEventListener("click", openSaveModal);
+        document.getElementById("btnCloseSaveModal").addEventListener("click", function () {
+          saveModal.classList.add("hidden");
+        });
+
+        document.getElementById("btnRenderPng").addEventListener("click", function () {
+          var idx = parseInt(document.getElementById("selExportPage").value, 10) || 0;
+          var target = document.getElementById("page-" + idx);
+          if (typeof html2canvas !== "function") {
+            toast("Thư viện xuất ảnh chưa tải xong, hãy thử lại.");
+            return;
+          }
+          toast("Đang kết xuất ảnh nét cao 2x...");
+          html2canvas(target, { useCORS: true, scale: 2, backgroundColor: null }).then(function (canvas) {
+            exportDataUrl = canvas.toDataURL("image/png");
+            document.getElementById("exportImg").src = exportDataUrl;
+            canvas.toBlob(function (blob) {
+              exportBlob = blob;
+              document.getElementById("exportResult").classList.remove("hidden");
+              if (blob && navigator.canShare) {
+                try {
+                  var file = new File([blob], "thiep-ky-yeu-trang-" + (idx + 1) + ".png", { type: "image/png" });
+                  if (navigator.canShare({ files: [file] })) {
+                    navigator.share({ files: [file], title: "Thiệp Kỷ Yếu" }).catch(function () {});
+                  }
+                } catch (e) {}
+              }
+              toast("Đã tạo ảnh! Nhấn giữ ảnh hoặc chọn Lưu hình ảnh.");
+            }, "image/png");
+          }).catch(function () {
+            toast("Không thể xuất ảnh, vui lòng thử lại.");
+          });
+        });
+
+        document.getElementById("btnIosShare").addEventListener("click", function () {
+          if (!exportBlob) { toast("Hãy bấm 'Tạo ảnh nét cao 2x' trước!"); return; }
+          try {
+            var file = new File([exportBlob], "thiep-ky-yeu.png", { type: "image/png" });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: "Thiệp Kỷ Yếu" }).catch(function () {});
+            } else {
+              toast("Hãy nhấn giữ ảnh phía trên → Chọn 'Lưu vào Ảnh'!");
+            }
+          } catch (e) {
+            toast("Hãy nhấn giữ ảnh phía trên → Chọn 'Lưu vào Ảnh'!");
+          }
+        });
+
+        document.getElementById("btnDownloadPng").addEventListener("click", function () {
+          if (!exportDataUrl) return;
+          var a = document.createElement("a");
+          a.download = "thiep-ky-yeu-trang-" + (parseInt(document.getElementById("selExportPage").value, 10) + 1) + ".png";
+          a.href = exportDataUrl;
+          a.click();
+        });
+
+        [["colBg", "bg"], ["colPrimary", "primary"], ["colAccent", "accent"], ["colBorder", "border"]].forEach(function (pair) {
+          document.getElementById(pair[0]).addEventListener("input", function (e) {
+            state[pair[1]] = e.target.value;
+            syncUI();
+            triggerAutoSave();
+          });
+        });
+
+        document.querySelectorAll(".cover-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.cover = btn.dataset.cover;
+            document.getElementById("page-0").classList.remove("opened");
+            syncUI();
+            triggerAutoSave();
+          });
+        });
+
+        [["fontHeadline", "h"], ["fontName", "n"], ["fontSub", "s"], ["fontBody", "b"]].forEach(function (pair) {
+          document.getElementById(pair[0]).addEventListener("change", function (e) {
+            state.fonts[pair[1]] = e.target.value;
+            syncUI();
+            triggerAutoSave();
+          });
+        });
+
+        [["szHeadline", "h"], ["szName", "n"], ["szSub", "s"], ["szBody", "b"]].forEach(function (pair) {
+          document.getElementById(pair[0]).addEventListener("input", function (e) {
+            state.sizes[pair[1]] = parseInt(e.target.value, 10) || 14;
+            syncUI();
+            triggerAutoSave();
+          });
+        });
+
+        document.getElementById("selFrame").addEventListener("change", function (e) {
+          state.frame = e.target.value;
+          syncUI();
+          triggerAutoSave();
+        });
+
+        document.getElementById("selFx").addEventListener("change", function (e) {
+          state.fx = e.target.value;
+          renderFX();
+          triggerAutoSave();
+        });
+
+        document.getElementById("btnClearStickers").addEventListener("click", function () {
+          state.stickers = [];
+          renderStickers();
+          triggerAutoSave();
+        });
+
+        document.querySelectorAll(".field-inp").forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            var key = inp.dataset.field;
+            state.fields[key] = inp.value;
+            document.querySelectorAll('[data-bind="' + key + '"]').forEach(function (el) { el.textContent = inp.value; });
+            if (key === "greeting") applyGreetingDisplay();
+            triggerAutoSave();
+          });
+        });
+
+        document.getElementById("inpPortrait").addEventListener("change", function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (!f) return;
+          var r = new FileReader();
+          r.onload = function (ev) {
+            state.portrait = ev.target.result;
+            syncUI();
+            triggerAutoSave();
+            toast("Đã chèn ảnh chân dung!");
+          };
+          r.readAsDataURL(f);
+        });
+
+        document.getElementById("btnRemovePortrait").addEventListener("click", function () {
+          state.portrait = "";
+          syncUI();
+          triggerAutoSave();
+        });
+
+        // Music controls
+        document.getElementById("btnMusicToggle").addEventListener("click", function () { toggleMusic(false); });
+        document.getElementById("btnTestMusic").addEventListener("click", function () { toggleMusic(false); });
+        document.getElementById("selMusic").addEventListener("change", function (e) {
+          state.music = e.target.value;
+          triggerAutoSave();
+          if (playing) toggleMusic(true);
+        });
+        document.getElementById("inpMusic").addEventListener("change", function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (!f) return;
+          try {
+            customAudio.src = URL.createObjectURL(f);
+            state.music = "custom";
+            document.getElementById("selMusic").value = "custom";
+            document.getElementById("musicName").textContent = "Đang chọn: " + f.name;
+            toggleMusic(true);
+          } catch (err) {
+            toast("Không đọc được file âm thanh này.");
+          }
+        });
+
+        // Share / ?to= Link Generator
+        document.getElementById("inpBaseUrl").value = getDefaultBaseUrl();
+        document.getElementById("btnResetBaseUrl").addEventListener("click", function () {
+          document.getElementById("inpBaseUrl").value = getDefaultBaseUrl();
+          toast("Đã đặt lại theo link hiện tại!");
+        });
+
+        document.getElementById("btnCreateCopyLink").addEventListener("click", function () {
+          var guest = document.getElementById("inpShareGuest").value.trim();
+          if (!guest) { toast("Bạn nhập tên người nhận trước nhé!"); return; }
+          var base = document.getElementById("inpBaseUrl").value.trim() || getDefaultBaseUrl();
+          var url = buildGuestUrl(base, guest);
+          var history = getShareHistory().filter(function (x) {
+            return x.name.toLowerCase() !== guest.toLowerCase();
+          });
+          history.unshift({ name: guest, url: url, createdAt: Date.now() });
+          saveShareHistory(history);
+          renderShareHistory();
+          copyTextSafe(url, "Đã tạo & copy link cho " + guest + "!");
+        });
+
+        document.getElementById("btnPreviewGuest").addEventListener("click", function () {
+          var guest = document.getElementById("inpShareGuest").value.trim();
+          if (!guest) { toast("Nhập tên người nhận để xem thử nhé!"); return; }
+          activeGuestGreeting = "Gửi bạn " + guest + " thân mến";
+          applyGreetingDisplay();
+          document.getElementById("page-0").classList.remove("opened");
+          goToPage(0);
+          document.getElementById("btnClearPreviewGuest").classList.remove("hidden");
+          toast("Đang xem thử với tên: " + guest);
+        });
+
+        document.getElementById("btnClearPreviewGuest").addEventListener("click", function () {
+          activeGuestGreeting = "";
+          applyGreetingDisplay();
+          document.getElementById("btnClearPreviewGuest").classList.add("hidden");
+          toast("Đã quay về lời chào mặc định.");
+        });
+
+        document.getElementById("btnClearShareHistory").addEventListener("click", function () {
+          saveShareHistory([]);
+          renderShareHistory();
+          toast("Đã xóa toàn bộ lịch sử link.");
+        });
+
+        // Navigation & Cover
+        document.querySelectorAll("[data-goto]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            goToPage(parseInt(b.dataset.goto, 10) || 0);
+          });
+        });
+
+        var vp = document.getElementById("inviteViewport");
+        vp.addEventListener("scroll", function () {
+          var idx = Math.round(vp.scrollTop / vp.clientHeight);
+          if (idx !== currentPage && idx >= 0 && idx <= 4) {
+            currentPage = idx;
+            updateDots();
+          }
+        });
+
+        document.getElementById("coverTrigger").addEventListener("click", function () {
+          document.getElementById("page-0").classList.add("opened");
+          if (!playing && state.music !== "off") toggleMusic(true);
+        });
+
+        document.getElementById("btnResetCover").addEventListener("click", function () {
+          document.getElementById("page-0").classList.remove("opened");
+          goToPage(0);
+        });
+
+        // RSVP
+        document.getElementById("rsvpForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = document.getElementById("rsvpName").value.trim();
+          var note = document.getElementById("rsvpNote").value.trim() || "Chúc mừng tốt nghiệp!";
+          if (!name) return;
+          state.wishes.unshift({ name: name, note: note });
+          renderWishes();
+          triggerAutoSave();
+          e.target.reset();
+          toast("Cảm ơn " + name + " đã gửi lời chúc!");
+        });
+      }
+
+      function updateDots() {
+        document.querySelectorAll(".dot-btn").forEach(function (d, i) {
+          var active = i === currentPage;
+          d.classList.toggle("w-2.5", active);
+          d.classList.toggle("h-2.5", active);
+          d.classList.toggle("bg-stone-900", active);
+          d.classList.toggle("ring-2", active);
+          d.classList.toggle("bg-white/75", !active);
+        });
+      }
+
+      function goToPage(i) {
+        currentPage = Math.max(0, Math.min(4, i));
+        var el = document.getElementById("page-" + currentPage);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+        updateDots();
+      }
+
+      // ===== INIT =====
+      buildControls();
+      loadAutoSave();
+      applyUrlGuest();
+      renderShareHistory();
+      bindEvents();
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
